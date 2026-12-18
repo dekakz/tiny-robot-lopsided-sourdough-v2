@@ -44,6 +44,8 @@ def main():
     size = jpeg_size(data)
     if size != (WANT, WANT):
         sys.exit(f"entry.jpg is {size}, want {(WANT, WANT)}")
+    if data[-2:] != b"\xff\xd9":
+        sys.exit("entry.jpg is truncated: no JPEG end-of-image marker")
     os.makedirs(os.path.dirname(DEST), exist_ok=True)
     with open(DEST, "wb") as fh:
         fh.write(data)
